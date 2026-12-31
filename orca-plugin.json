@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "bot-orchestrator",
+  "name": "Bot Orchestrator",
+  "version": "0.1.0",
+  "description": "Coordinator Stage-DAG, sequential relay, and parallel broadcast orchestration for Orca Bots.",
+  "author": {
+    "name": "dddd56656",
+    "url": "https://github.com/dddd56656"
+  },
+  "repository": "https://github.com/dddd56656/orca-bot-orchestrator",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "orchestrator",
+        "title": "Bot Orchestrator",
+        "icon": "bot",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "refreshBots",
+        "title": "Bot Orchestrator: Refresh Bots"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "status",
+        "icon": "bot",
+        "text": "Bot Orch",
+        "tooltip": "Multi-Bot Stage-DAG Orchestrator",
+        "command": "refreshBots"
+      }
+    ],
+    "settings": [
+      {
+        "key": "defaultMode",
+        "title": "Default orchestration mode",
+        "description": "Mode selected by default in the Bot Orchestrator sidebar panel.",
+        "type": "string",
+        "default": "coordinator",
+        "enum": ["coordinator", "sequential", "broadcast"],
+        "enumLabels": ["Coordinator (DAG)", "Sequential relay", "Broadcast (parallel)"]
+      },
+      {
+        "key": "defaultSynthesize",
+        "title": "Final synthesis by coordinator",
+        "description": "Ask the coordinator bot to synthesize all stage outputs at the end of a DAG run.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "stopOnFailure",
+        "title": "Stop remaining stages on failure",
+        "description": "Stop subsequent stages if any worker task fails or times out.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "turnTimeoutSec",
+        "title": "Per-bot turn timeout (seconds)",
+        "description": "Maximum time to wait for a single bot response before marking that task failed.",
+        "type": "integer",
+        "default": 300,
+        "minimum": 30,
+        "maximum": 1800
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "notifications:show" },
+    { "kind": "workspace:read" },
+    { "kind": "terminal:send" }
+  ]
+}
